@@ -1,0 +1,27 @@
+========================================================================
+Bayesian product strategy — real data from fire_vault/product_institute
+========================================================================
+
+--- Onboarding / satisfaction signal (Slack iOS reviews) ---
+Data: 50 real-product reviews from vault sample CSV
+Metric: % of reviews with rating >= 4 (proxy for onboarding success)
+
+PM who expected weak onboarding (prior 20%)
+  Prior mean: 20.0% (strength=20 pseudo-users)
+  Observed:   10/50 = 20.0% high ratings
+  Posterior:  20.0%  90% CI [12.7%, 28.3%]
+  Read:       roughly as expected (shift +0.0% vs prior)
+
+PM who expected strong onboarding (prior 60%)
+  Prior mean: 60.0% (strength=20 pseudo-users)
+  Observed:   10/50 = 20.0% high ratings
+  Posterior:  31.4%  90% CI [22.7%, 40.8%]
+  Read:       warning (shift -28.6% vs prior)
+
+Same observed rate (20%) — opposite strategic conclusions depending on prior.
+
+--- Competitive evidence: LangChain release mix ---
+Prior P(integration layer is the strategic bet): 40%
+Provider-integration releases in last 30: 13/30 = 43.3%
+Updated P(integration layer is the strategic bet): 42%  90% CI [30%, 55%]
+Interpretation: a 40% prior plus a release stream that is ~43% provider integrations nudges belief up — the data confirms, not surprises. Same evidence under a 10% prior would have been a much bigger jump.
